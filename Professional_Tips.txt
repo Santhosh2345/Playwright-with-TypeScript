@@ -1,0 +1,13 @@
+Professional tips
+1. Keep tests independent so they can run in parallel.
+2. Use built-in fixtures before creating custom ones.
+3. Use API setup for test data when appropriate instead of repeatedly using the UI.
+4. Use traces to investigate failures.
+5. Keep CI worker count appropriate for available resources.
+
+How a senior engineer handles this
+1. Use unique loan records for independent tests.
+2. Create test data through APIs where possible.
+3. Use separate test accounts when the scenario requires account-level isolation.
+4. Clean up test data after execution when appropriate.
+5. Avoid parallel execution for tests that intentionally modify the same shared record.
