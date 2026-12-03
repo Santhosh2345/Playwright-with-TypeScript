@@ -1,6 +1,6 @@
 import {test, expect, Locator, Page} from "@playwright/test";
 
-class LoginPage{
+export class LoginPage{
 
     readonly userNameField: Locator;
     readonly passwordField: Locator;
