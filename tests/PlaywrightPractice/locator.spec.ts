@@ -12,29 +12,38 @@ test("Product heading verfication", async({page, loginPage}) => {
     expect (sauceLabsBackpackHeading).toHaveCount(6)
     const lists: string[] = ["Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Bolt T-Shirt", "Sauce Labs Fleece Jacket", "Sauce Labs Onesie", "Test.allTheThings() T-Shirt (Red)"]
 
-    for(const element of await sauceLabsBackpackHeading.all()){
-        const text = await element.innerText();
-        console.log(text)
-        expect(lists).toContain(text)
-    }
+    // for(const element of await sauceLabsBackpackHeading.all()){
+    //     const text = await element.innerText();
+    //     console.log(text)
+    //     expect(lists).toContain(text)
+    // }
+    //Better approach
+    expect (sauceLabsBackpackHeading).toHaveText(lists)
 
     await expect (sauceLabsBackpackHeading.first()).toHaveText("Sauce Labs Backpack")
 
     await page.getByText("Sauce Labs Backpack").isVisible();
 
-    const itemCard = page.locator("div[class=inventory_item]").filter();
+    //const backpackCard = page.locator("div[class=inventory_item]").filter()
+    const backpackCard = page.locator(".inventory_item").filter({ hasText: "Sauce Labs Backpack" });
     
-    const sauceLabsBackpackImage = itemCard.first().getByAltText("Sauce Labs Backpack")
+    const sauceLabsBackpackImage = backpackCard.locator("img")
     await expect (sauceLabsBackpackImage).toBeVisible()
 
-    const backpackAddToCartButton = itemCard.getByRole('button', {name: "Add to cart"}).first()
+    const backpackAddToCartButton = backpackCard.getByRole('button', {name: "Add to cart"})
+    await backpackAddToCartButton.highlight()
     await expect (backpackAddToCartButton).toBeEnabled();
 
-    try{
-        await backpackAddToCartButton.click();
-    }catch(error){
-        console.log(error)
-    }
+    await backpackAddToCartButton.click();
+    
+    const backpackRemoveBtn = backpackCard.getByRole('button', {name: "Remove"});
+    const cartBadge = page.locator(".shopping_cart_badge");
+
+    await expect.soft(backpackRemoveBtn).toBeVisible()
+    await expect.soft(cartBadge).toHaveText("1")
+    
+    await backpackAddToCartButton.click()
+    await expect.soft(cartBadge).not.toHaveText("1")
 
     await page.waitForTimeout(2000)
 });
