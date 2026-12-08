@@ -1,4 +1,6 @@
-import {test, expect} from "./baseFixture.spec"
+import {test, expect} from "./baseFixture"
+
+const sauceLabsBackpack = "Sauce Labs Backpack"
 
 test("Product heading verfication", async({page, loginPage}) => {
     await page.goto("/");
@@ -41,9 +43,13 @@ test("Product heading verfication", async({page, loginPage}) => {
 
     await expect.soft(backpackRemoveBtn).toBeVisible()
     await expect.soft(cartBadge).toHaveText("1")
-    
-    await backpackAddToCartButton.click()
-    await expect.soft(cartBadge).not.toHaveText("1")
 
-    await page.waitForTimeout(2000)
+    await cartBadge.click()
+
+    const cartContainer = page.getByRole("main")
+    const cartItems = cartContainer.locator(".cart_item")
+
+    const sauceLabsBackpackCartItem = cartItems.filter({"hasText": sauceLabsBackpack})
+    
+    await expect(sauceLabsBackpackCartItem.locator('a', {hasText: sauceLabsBackpack})).toBeVisible();
 });

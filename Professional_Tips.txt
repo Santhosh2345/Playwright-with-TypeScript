@@ -11,3 +11,13 @@ How a senior engineer handles this
 3. Use separate test accounts when the scenario requires account-level isolation.
 4. Clean up test data after execution when appropriate.
 5. Avoid parallel execution for tests that intentionally modify the same shared record.
+
+Professional framework strategy
+For our mortgage automation framework, use this architecture:
+Layer - Responsibility
+Authentication - Prepare user sessions
+API client - Create and retrieve loan data
+Fixtures - Supply reusable dependencies
+Page Objects - Handle UI interactions
+Tests - Verify business requirements
+Cleanup - Remove or reset test data
