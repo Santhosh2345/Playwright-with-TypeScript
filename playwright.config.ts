@@ -38,10 +38,14 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'Google Chrome',
+      name: 'chromium',//'Google Chrome',
       use: { 
-        ...devices['Desktop Chrome'] ,
-        channel: 'chrome',  // Uses your local Google Chrome
+        //...devices['Desktop Chrome'] ,
+        viewport: null,
+        launchOptions: {
+          args: ['--start-maximized'],
+        }
+        //channel: 'chrome',  // Uses your local Google Chrome
       },
     },
 
