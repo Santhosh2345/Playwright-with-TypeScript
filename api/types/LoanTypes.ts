@@ -1,3 +1,4 @@
+//Loan request json structure
 export interface CreateLoanRequest {
     borrower_name: string;
     borrower_email: string;
@@ -7,6 +8,13 @@ export interface CreateLoanRequest {
     created_by: string;
 }
 
+//Upload document
+export interface UploadDocumentRequest{
+    document_type: string;
+    file_name: string;
+    file_path: string;
+}
+//Document response structure
 export interface DocumentVerificationDetails {
     timestamp: string;
     verified_by: string;
@@ -26,6 +34,8 @@ export interface LoanDocument {
 export interface CreateLoanResponse {
     id: string;
 }
+
+//All loan response structure
 export interface LoanListResponse {
     id: string;
     borrower_name: string;
@@ -45,6 +55,7 @@ export interface LoanListResponse {
     documents: LoanDocument[];
 }
 
+//Response structure of loan detail filter by loan id
 interface LoanApplication {
     id: string;
     borrower_name: string;
@@ -60,7 +71,7 @@ interface LoanApplication {
     workflow_id: string;
 }
 
-interface LoanDetailsResponse {
+export interface LoanDetailsResponse {
     loan_application: LoanApplication;
     documents: LoanDocument[];
     appraisal: unknown | null;
@@ -68,4 +79,11 @@ interface LoanDetailsResponse {
     underwriting_decision: unknown | null;
     status: string;
     next_step: string;
+}
+
+//For common
+export interface LoanTestContext {
+    loanId: string;
+    borrowerName: string;
+    borrowerEmail: string;
 }

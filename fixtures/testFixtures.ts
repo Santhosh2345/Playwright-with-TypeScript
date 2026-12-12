@@ -1,4 +1,4 @@
-import {test as base, APIRequestContext, request} from "@playwright/test"
+import {test as base, APIRequestContext, request, expect} from "@playwright/test"
 import { RoleSelector } from "../pages/common/Roleselector"
 import { CustomerPage } from "../pages/cutomer-page/CustomerPage"
 import { LoanOfficerPage } from "../pages/LoanOfficer"
@@ -8,6 +8,9 @@ import { UnderwriterPage } from "../pages/Underwriter"
 import { FundManagerPage } from "../pages/FundManager"
 import { API_CONFIG } from "../api/apiConfig"
 import { LoanAPI } from "../api/LoanAPI"
+import { DocumentAPI } from "../api/DocumentAPI"
+import { CreateLoanResponse, LoanTestContext } from "../api/types/LoanTypes"
+import { positiveLoanData } from "../test-data/loans/positiveLoanData"
 
 type Fixtures = {
     roleSelector: RoleSelector;
@@ -19,6 +22,9 @@ type Fixtures = {
     fundManagerPage: FundManagerPage;
     apiContext: APIRequestContext;
     loanAPI: LoanAPI;
+    docAPI: DocumentAPI;
+    loan: LoanTestContext;
+    createLoanResponse: CreateLoanResponse;
 }
 // Use the created page by the BrowserContext and share it with the test
 export const test = base.extend<Fixtures>({
@@ -53,8 +59,23 @@ export const test = base.extend<Fixtures>({
         // 3. Teardown: Dispose of the context after the test completes
         await apiContext.dispose()
     },
+    docAPI: async({apiContext}, use) => {
+        await use(new DocumentAPI(apiContext))
+    },
     loanAPI: async({apiContext},use) => {
         await use(new LoanAPI(apiContext))
+    },
+    loan: async({loanAPI}, use) => {
+        const response = await loanAPI.createLoan(positiveLoanData[0])
+        const responseBody: CreateLoanResponse = await response.json()
+        expect(response.status()).toBe(201)
+        expect(responseBody.id).toBeTruthy();
+        const value: LoanTestContext = {
+            loanId: responseBody.id,
+            borrowerName: positiveLoanData[0].borrower_name,
+            borrowerEmail: positiveLoanData[0].borrower_email
+        }
+        await use(value)
     }
 })
 

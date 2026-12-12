@@ -1,6 +1,6 @@
 import { test, expect } from "../../fixtures/testFixtures"
 import { positiveLoanData } from "../../test-data/loans/positiveLoanData"
-import { CreateLoanResponse } from "../../api/types/LoanTypes"
+import { CreateLoanResponse, LoanDetailsResponse } from "../../api/types/LoanTypes"
 
 test("Loan creation, status verification and id extract", async({loanAPI}) => {
     //Sending request
@@ -22,4 +22,20 @@ test("Loan creation, status verification and id extract", async({loanAPI}) => {
     console.log(`${loanId}: ${getLoanByIdResponse}`)
     expect(getLoanByIdResponse.status()).toBe(200)
     expect(getLoanByIdResponse.statusText()).toBe('OK')
-}) 
+
+    //Getting the loan detail response using loanId
+    const loanDetails: LoanDetailsResponse = await getLoanByIdResponse.json()
+
+    //Field and value verification
+    expect(loanDetails.loan_application.id).toBe(loanId)
+    expect(loanDetails.loan_application.borrower_name).toBe(positiveLoanData[0].borrower_name)
+    expect(loanDetails.loan_application.borrower_email).toBe(positiveLoanData[0].borrower_email)
+    expect(loanDetails.loan_application.borrower_phone).toBe(positiveLoanData[0].borrower_phone)
+    expect(loanDetails.loan_application.loan_amount).toBe(positiveLoanData[0].loan_amount)
+    expect(loanDetails.loan_application.loan_purpose).toBe(positiveLoanData[0].loan_purpose)
+    expect(loanDetails.loan_application.created_by).toBe(positiveLoanData[0].created_by)
+    expect(loanDetails.loan_application.status).toBe('processing')
+    expect(loanDetails.loan_application.created_by).toBe(positiveLoanData[0].created_by)
+    expect(loanDetails.next_step).toBe('Waiting for customer documents: 2 more required')
+    expect(loanDetails.documents).toHaveLength(0)
+})

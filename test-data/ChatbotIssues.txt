@@ -1,0 +1,13 @@
+Chatbot
+
+1. New chatbot is created toast after buil is added
+2. Automatically load the created build
+3. After rename button clicked and cancel function did not worked
+4. Without any UI selection it should not publish.
+5. In List view of UI Question mark is wrongly displayed
+6. Time showing issue in chat preview at 12 am fro 24 hour
+7. Multi CHoice UI data not same after copied
+8. Options should have displayed in chat after selected by the user
+9. Response setting page default have All build, in that page All build chat data should have to display
+10. Multi option having kkk's data, and this is the last question, user selected the kk's option, then chat completed didn't come
+11. 
