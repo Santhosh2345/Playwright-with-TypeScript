@@ -1,5 +1,5 @@
 import { APIRequestContext, APIResponse } from "@playwright/test"
-import { UploadDocumentRequest } from "./types/LoanTypes"
+import { UploadDocumentRequest, VerifyDocumentRequest } from "./types/LoanTypes"
 
 export class DocumentAPI {
     constructor(private readonly apiContext: APIRequestContext){}
@@ -9,4 +9,14 @@ export class DocumentAPI {
             data: uploadDoc
         });
     }
+
+    
+    verifyDoc(id:string, docId: string): Promise<APIResponse>{
+        return this.apiContext.post(`loans/${id}/verify-documents`, {
+            data: {
+                document_id: docId,
+                verification_status: 'verified'
+            }satisfies VerifyDocumentRequest
+        })
+    } 
 }

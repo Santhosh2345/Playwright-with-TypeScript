@@ -1,13 +1,13 @@
 
 import path from "node:path";
-import { CreateLoanRequest, UploadDocumentRequest } from "../../api/types/LoanTypes";
+import { AppraiselRequest, CreateLoanRequest, FundingRequest, LoanDocument, UnderwriterRequest, UploadDocumentRequest, VerifyDocumentRequest } from "../../api/types/LoanTypes";
 
 export const positiveLoanData: CreateLoanRequest[] = [
     {
         borrower_name: "Queen",
         borrower_email: "rock.myers@example.com",
         borrower_phone: "1400123456",
-        loan_amount: 500000,
+        loan_amount: 100000,
         loan_purpose: "refinance",
         created_by: "loan-officer"
     },
@@ -50,3 +50,25 @@ export const uploadDocPosTestDate: UploadDocumentRequest[] = [
         )//Server side value hardcoded
     }
 ]
+
+//Appraised request test data
+export const appraiselReqPosTestData = (loanId: string): AppraiselRequest => ({
+    property_value: 20000,
+    appraisal_notes: "Reviewed",
+    appraiser_id: `appraisel-${loanId}`,
+})
+
+//Underwriter request test data
+export const underwriterApprovedReqTestData = (loanId: string): UnderwriterRequest => ({
+    id: `decision-${loanId}`,
+    decision: "approved",
+    comments: "All reviewed",
+    underwriter_id: "underwriter-001",
+})
+
+//Underwriter request test data
+export const fundingRequestApprovedTestData = (loanId: string, loanAmount: number): FundingRequest => ({
+    fund_manager_id: "fund-manager-001",
+    funding_amount: loanAmount,
+    funding_notes: "All reviewed"
+})

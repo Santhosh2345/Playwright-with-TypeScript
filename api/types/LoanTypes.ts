@@ -1,3 +1,11 @@
+//For common
+export interface LoanTestContext {
+    loanId: string;
+    loanAmount: number;
+    borrowerName: string;
+    borrowerEmail: string;
+}
+
 //Loan request json structure
 export interface CreateLoanRequest {
     borrower_name: string;
@@ -14,6 +22,19 @@ export interface UploadDocumentRequest{
     file_name: string;
     file_path: string;
 }
+
+//Verify document request structure
+export interface VerifyDocumentRequest {
+    document_id: string;
+    verification_status: string;
+    verification_details?: DocumentVerificationDetails | null;
+}
+
+//Document verification response properties
+export interface VerifyDocumentResponse {
+    message: string
+}
+
 //Document response structure
 export interface DocumentVerificationDetails {
     timestamp: string;
@@ -81,9 +102,49 @@ export interface LoanDetailsResponse {
     next_step: string;
 }
 
-//For common
-export interface LoanTestContext {
-    loanId: string;
-    borrowerName: string;
-    borrowerEmail: string;
+//Appraisel Request property
+export interface AppraiselRequest{
+    property_value: number;
+    appraisal_notes?: string;
+    appraiser_id: string; 
+}
+
+//Complete Appraisel Response
+export interface CompleteAppraisalResponse {
+    id: string;
+    property_value: number;
+    appraisal_notes: string;
+    appraiser_id: string;
+    created_at: string;
+    completed_at: string;
+    status: string;
+}
+
+//Underwriter Request property
+export interface UnderwriterRequest{
+    id: string;
+    decision: string;
+    comments?: string; 
+    underwriter_id: string
+}
+
+//Underwriter Response peroperty
+export interface ApprovedUnderwriterResponse{
+    comments: string;
+    decision: string;
+    decision_date: string;
+    id: string;
+    underwriter_id: string;
+}
+
+//Fund Manager Request property
+export interface FundingRequest{
+    fund_manager_id: string;
+    funding_amount: number;
+    funding_notes: string;
+}
+
+//Fund Manager Response property
+export interface FundingResponse{
+    message: string;
 }

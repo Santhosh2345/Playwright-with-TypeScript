@@ -11,6 +11,9 @@ import { LoanAPI } from "../api/LoanAPI"
 import { DocumentAPI } from "../api/DocumentAPI"
 import { CreateLoanResponse, LoanTestContext } from "../api/types/LoanTypes"
 import { positiveLoanData } from "../test-data/loans/positiveLoanData"
+import { AppraiselAPI } from "../api/AppraiselAPI"
+import { UnderwriterAPI } from "../api/UnderwriterAPI"
+import { FundingAPI } from "../api/FundingAPI"
 
 type Fixtures = {
     roleSelector: RoleSelector;
@@ -25,6 +28,9 @@ type Fixtures = {
     docAPI: DocumentAPI;
     loan: LoanTestContext;
     createLoanResponse: CreateLoanResponse;
+    appraiselAPI: AppraiselAPI;
+    underwriterAPI: UnderwriterAPI;
+    fundingAPI: FundingAPI;
 }
 // Use the created page by the BrowserContext and share it with the test
 export const test = base.extend<Fixtures>({
@@ -72,10 +78,20 @@ export const test = base.extend<Fixtures>({
         expect(responseBody.id).toBeTruthy();
         const value: LoanTestContext = {
             loanId: responseBody.id,
+            loanAmount: positiveLoanData[0].loan_amount,
             borrowerName: positiveLoanData[0].borrower_name,
             borrowerEmail: positiveLoanData[0].borrower_email
         }
         await use(value)
+    },
+    appraiselAPI: async({apiContext}, use) => {
+        await use(new AppraiselAPI(apiContext))
+    },
+    underwriterAPI: async({apiContext}, use) => {
+        await use(new UnderwriterAPI(apiContext))
+    },
+    fundingAPI: async ({apiContext}, use) => {
+        await use(new FundingAPI(apiContext))
     }
 })
 
