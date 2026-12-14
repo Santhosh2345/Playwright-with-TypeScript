@@ -1,16 +1,17 @@
 import {Locator, Page} from "@playwright/test";
 
-export class LoginPage{
+export class LoginPage {
+  private readonly page: Page;
+  private readonly userNameField: Locator;
+  private readonly passwordField: Locator;
+  private readonly loginButton: Locator;
 
-    readonly userNameField: Locator;
-    readonly passwordField: Locator;
-    readonly loginButton: Locator;
-
-    constructor(page: Page){
-        this.userNameField = page.getByPlaceholder('Username');
-        this.passwordField = page.getByPlaceholder('Password');
-        this.loginButton = page.getByRole('button', {name: 'Login'})
-    }
+  constructor(page: Page) {
+    this.page = page;
+    this.userNameField = this.page.getByPlaceholder('Username');
+    this.passwordField = this.page.getByPlaceholder('Password');
+    this.loginButton = this.page.getByRole('button', { name: 'Login' });
+  }
 
     async login(userName: string, password: string): Promise<void>{
         await this.userNameField.fill(userName);

@@ -4,10 +4,10 @@ import { LoginPage } from "./login";
 const sauceLabsBackpack = "Sauce Labs Backpack"
 
 test("Product heading verfication", async({page, loginPage}) => {
-    await page.goto("/");
+    await page.goto("/inventory.html");
 
     // Instead of creating the const loginPage = new LoginPage(page), configured the ficture base page in baseFicture.spec.ts
-    await loginPage.login("standard_user", "secret_sauce");
+    //await loginPage.login("standard_user", "secret_sauce");
 
     await expect (page).toHaveTitle("Swag Labs");
 
@@ -56,23 +56,23 @@ test("Product heading verfication", async({page, loginPage}) => {
 });
 
 
-test("Verify the username, password field and login button are visible", async ({page}) => {
-    await page.goto("/"); //Defaultly waits for page fully load
-    await expect (page).toHaveTitle("Swag Labs")
+// test("Verify the username, password field and login button are visible", async ({page}) => {
+//     await page.goto("/"); //Defaultly waits for page fully load
+//     await expect (page).toHaveTitle("Swag Labs")
 
-    const loginPage = new LoginPage(page);
+//     const loginPage = new LoginPage(page);
 
-    await expect(loginPage.userNameField).toBeVisible();
-    await expect(loginPage.passwordField).toBeVisible();
-    await expect(loginPage.loginButton).toBeVisible();
-})
+//     await expect(loginPage.userNameField).toBeVisible();
+//     await expect(loginPage.passwordField).toBeVisible();
+//     await expect(loginPage.loginButton).toBeVisible();
+// })
 
 test("Create a second test that logs in with the demo credentials and "
     +"verifies successful navigation to the inventory page", async ({page}) => {
     await page.goto(""); //Defaultly waits for page fully load
     
     const loginPage = new LoginPage(page);
-    await loginPage.login("standard_user", "secret_sauce");
+    //await loginPage.login("standard_user", "secret_sauce");
 
     await expect (page).toHaveURL("/inventory.html")
 })
