@@ -1,7 +1,17 @@
-import {test, expect} from "./baseFixture"
-import { LoginPage } from "./login";
+import {test, expect} from "../BaseFixtures/baseFixture"
+import { LoginPage } from "../BaseFixtures/login";
+import { appendFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const sauceLabsBackpack = "Sauce Labs Backpack"
+const testLogPath = join(process.cwd(), "test-results", "locator-test.log");
+const istFormatter = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "short",
+    timeStyle: "medium",
+});
+
+mkdirSync(dirname(testLogPath), { recursive: true });
 
 test("Product heading verfication", async({page, loginPage}) => {
     await page.goto("/inventory.html");
@@ -68,11 +78,22 @@ test("Product heading verfication", async({page, loginPage}) => {
 // })
 
 test("Create a second test that logs in with the demo credentials and "
-    +"verifies successful navigation to the inventory page", async ({page}) => {
-    await page.goto(""); //Defaultly waits for page fully load
+    +"verifies successful navigation to the inventory page", async ({page}, testInfo) => {
+    const startTime = istFormatter.format(new Date());
     
-    const loginPage = new LoginPage(page);
-    //await loginPage.login("standard_user", "secret_sauce");
+    try {
+        await page.goto('/inventory.html'); 
+        await page.waitForLoadState()//Defaultly waits for page fully load
+        
+        const loginPage = new LoginPage(page);
+        //await loginPage.login("standard_user", "secret_sauce");
 
-    await expect (page).toHaveURL("/inventory.html")
+        await expect (page).toHaveURL("/inventory.html")
+    } finally {
+        const endTime = istFormatter.format(new Date());
+        appendFileSync(
+            testLogPath,
+            `Test: ${testInfo.title} | Start: ${startTime} | End: ${endTime}\n`
+        );
+    }
 })

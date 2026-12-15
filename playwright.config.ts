@@ -1,5 +1,4 @@
 import { defineConfig, devices } from '@playwright/test';
-import { channel } from 'node:diagnostics_channel';
 
 /**
  * Read environment variables from file.
@@ -38,16 +37,18 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: "setup",
-      testMatch: "**/auth.setup.spec.ts"
+      name: "user1setup",
+      testMatch: "**/user1auth.setup.spec.ts",
     },
     {
-      name: 'chromium',//'Google Chrome',
-      dependencies: ['setup'],
-      testIgnore: '**/auth.setup.spec.ts',
+      name: 'user1-tests',//'Google Chrome',
+      dependencies: ['user1setup'],
+      testIgnore: ['**/user1auth.setup.spec.ts'],
+      testMatch: '**/users/*.spec.ts',
       use: { 
         //...devices['Desktop Chrome'] ,
-        storageState: 'playwright/.auth/auth.json',
+        browserName: 'chromium',
+        storageState: 'playwright/.auth/user1auth.json',
         viewport: null,
         launchOptions: {
           args: ['--start-maximized'],
@@ -55,6 +56,30 @@ export default defineConfig({
         //channel: 'chrome',  // Uses your local Google Chrome
       },
     },
+    {
+      name: "user2setup",
+      testMatch: "**/user2auth.setup.spec.ts",
+    },
+    {
+      name: 'user2-tests',//'Google Chrome',
+      dependencies: ['user2setup'],
+      testIgnore: ['**/user2auth.setup.spec.ts'],
+      testMatch: '**/users/*.spec.ts',
+      use: { 
+        //...devices['Desktop Chrome'] ,
+        browserName: 'chromium',
+        storageState: 'playwright/.auth/user2auth.json',
+        viewport: null,
+        launchOptions: {
+          args: ['--start-maximized'],
+        }
+        //channel: 'chrome',  // Uses your local Google Chrome
+      }
+    },
+    {
+      name: 'Other tests',
+      testIgnore: ['**/users/**/*.spec.ts']
+    }
 
     // {
     //   name: 'firefox',

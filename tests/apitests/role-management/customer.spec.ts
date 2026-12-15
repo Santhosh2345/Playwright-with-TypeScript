@@ -1,4 +1,4 @@
-import {test, expect} from "../../../fixtures/testFixtures"
+import {test, expect} from "../../../APITestFixtures/apiTestFixtures"
 
 test("Customer page test", async({page, roleSelector, customerPage}) => {
     page.goto("/")
