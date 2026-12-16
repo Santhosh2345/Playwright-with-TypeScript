@@ -1,7 +1,7 @@
 
 import { test as setup, expect } from '@playwright/test';
 import { join } from 'node:path';
-import { LoginPage } from '../../BaseFixtures/login';
+import { LoginPage } from '../../../Pages/Login-Page';
 
 const user2authFile = './playwright/.auth/user2auth.json';
 

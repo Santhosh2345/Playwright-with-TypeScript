@@ -13,5 +13,5 @@
   "include": [
     "tests/**/*.ts",
     "playwright.config.ts"
-  ]
+, "Fixtures/baseFixture.ts"  ]
 }

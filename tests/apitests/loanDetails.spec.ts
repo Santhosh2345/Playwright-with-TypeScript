@@ -1,4 +1,4 @@
-import { test, expect } from "../../APITestFixtures/apiTestFixtures"
+import { test, expect } from "../../Fixtures/apiTestFixtures"
 import { positiveLoanData } from "../../test-data/loans/positiveLoanData"
 import { CreateLoanResponse, LoanDetailsResponse } from "../../api/types/LoanTypes"
 

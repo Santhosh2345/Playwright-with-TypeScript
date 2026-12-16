@@ -1,5 +1,5 @@
-import {test, expect} from "../BaseFixtures/baseFixture"
-import { LoginPage } from "../BaseFixtures/login";
+import {test, expect} from "../../Fixtures/baseFixture"
+import { LoginPage } from "../../Pages/Login-Page";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 

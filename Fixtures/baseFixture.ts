@@ -1,5 +1,5 @@
 import {test as base} from "@playwright/test"
-import { LoginPage } from "./login"
+import { LoginPage } from "../Pages/Login-Page"
 
 type Fixtures = {
     loginPage: LoginPage;

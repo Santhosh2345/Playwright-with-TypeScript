@@ -1,4 +1,4 @@
-import {expect, test} from "../../../APITestFixtures/apiTestFixtures"
+import {expect, test} from "../../../Fixtures/apiTestFixtures"
 import { AppraiselRequest, ApprovedUnderwriterResponse, CompleteAppraisalResponse, FundingResponse, LoanDetailsResponse, LoanDocument, VerifyDocumentResponse } from "../../../api/types/LoanTypes"
 import { positiveLoanData, uploadDocPosTestDate, appraiselReqPosTestData, underwriterApprovedReqTestData, fundingRequestApprovedTestData } from "../../../test-data/loans/positiveLoanData"
 import { UnderwriterAPI } from "../../../api/UnderwriterAPI"
