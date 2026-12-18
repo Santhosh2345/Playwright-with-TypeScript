@@ -26,7 +26,8 @@ test("Popup test", async({page}): Promise<void> => {
     await context.close()
 })
 
-test("Context permission", async({browser}): Promise<void> => {
+test("Context permission", async({}): Promise<void> => {
+    const browser = await chromium.launch({channel: 'chrome'})
     const context = await browser.newContext({
         // viewport: {width: 390, height: 844},
         // isMobile: true,
