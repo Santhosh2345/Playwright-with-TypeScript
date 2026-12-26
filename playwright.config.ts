@@ -78,7 +78,26 @@ export default defineConfig({
     },
     {
       name: 'Other tests',
-      testIgnore: ['**/users/**/*.spec.ts']
+      testIgnore: ['**/users/**/*.spec.ts', '**/testWithAI/**.spec.ts']
+    },
+    {
+      name: 'Swag User Auth',
+      testMatch: ['**/testWithAI/**/swag_labs.auth.spec.ts']
+    },
+    {
+      name: 'Swag user tests',
+      dependencies: ['Swag User Auth'],
+      testMatch: ['**/testWithAI/**/swag_labs.spec.ts'],
+      use: { 
+        //...devices['Desktop Chrome'] ,
+        browserName: 'chromium',
+        storageState: './tests/testWithAI/swagUser1.json',
+        viewport: null,
+        launchOptions: {
+          args: ['--start-maximized'],
+        }
+        //channel: 'chrome',  // Uses your local Google Chrome
+      }
     }
 
     // {

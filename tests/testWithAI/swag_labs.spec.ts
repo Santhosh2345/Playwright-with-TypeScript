@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+test.describe.configure({mode: 'default'})
+
 async function login(page: Page) {
   await page.goto('https://www.saucedemo.com/');
   await page.getByPlaceholder('Username').fill('standard_user');
@@ -8,11 +10,13 @@ async function login(page: Page) {
   await expect(page).toHaveURL(/inventory\.html/);
 }
 
-test.beforeEach(async ({ page }) => {
-  await login(page);
-});
+// test.beforeEach(async ({ page }) => {
+//   await login(page);
+// });
 
-test('adds a random item and verifies it in the cart', async ({ page }) => {
+test('Step1: adds a random item and verifies it in the cart', async ({ page }) => {
+  //await login(page)
+  await page.goto('https://www.saucedemo.com/inventory.html');
   const inventoryItems = page.locator('.inventory_item');
   await expect(inventoryItems.first()).toBeVisible();
   const itemCount = await inventoryItems.count();
@@ -32,7 +36,8 @@ test('adds a random item and verifies it in the cart', async ({ page }) => {
   await expect(page.locator('.cart_item .inventory_item_name')).toHaveText(itemName);
 });
 
-test('adds an item, removes it, and verifies the cart is empty', async ({ page }) => {
+test('Step2: adds an item, removes it, and verifies the cart is empty', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/inventory.html');
   const selectedItem = page.locator('.inventory_item').first();
   const itemName = (await selectedItem
     .locator('[data-test="inventory-item-name"]')
